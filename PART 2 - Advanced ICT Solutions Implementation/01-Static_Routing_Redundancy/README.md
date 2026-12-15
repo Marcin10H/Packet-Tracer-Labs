@@ -31,5 +31,5 @@ Deployment of complete IPv4 static routing with full path redundancy built upon 
 - **Symmetric ISP Return Routing:** Configuring bidirectional return paths across the Frame Relay cloud (`SW_Cloud`, `194.20.50.0/25`) between `ISP01`, `ISP02`, and `ISP04` to guarantee symmetric packet delivery during failover events.
 - **Failover & Convergence Verification:** Validating traffic continuity (`ping -t`, `tracert`) during a simulated outage of the primary provider router (`ISP01`).
 
-**Topologia:**
+**Topology:**
 ![Screenshot](./exc_01_static_routing_redundancy.png)

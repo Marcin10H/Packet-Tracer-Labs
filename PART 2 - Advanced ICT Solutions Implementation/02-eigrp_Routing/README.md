@@ -33,5 +33,5 @@ Migration of the enterprise wide-area network from static routing to the **EIGRP
 - **Manual Route Summarization (`ip summary-address eigrp`):** Summarizing internal Enterprise subnets (`10.50.0.0/16` and `85.100.10.0/26`) outbound on `Serial0/0/0` of `EdgeRT1` and `EdgeRT2`, reducing routing table entries across the ISP core and on `GateRT3`.
 - **DUAL Failover & Convergence Testing:** Validating rapid route reconvergence during simulated node failures (`GateRT1`, `EdgeRT1`, `ISP01`) and individual link outages, including TTL hop-count verification.
 
-**Topologia:**
+**Topology:**
 ![Screenshot](./exc_02_eigrp_routing.png)

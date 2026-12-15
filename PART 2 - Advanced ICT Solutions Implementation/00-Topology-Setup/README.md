@@ -33,5 +33,5 @@ Initialization and comprehensive setup of a foundational Wide Area Network (WAN)
 - **Network Services (DHCP & NAT):** Operating local DHCP servers on gateway routers to dynamically provision user and IoT segments. Implementing NAT Overload (PAT) on the remote branch router (`GateRT4`) to enable secure communication with external networks.
 - **WAN Infrastructure (Frame Relay & PPP):** Configuring static frame switching on the `SW_Cloud` with DLCI mapping alongside serial links utilizing PPP encapsulation.
 
-**Topologia:**
+**Topology:**
 ![Screenshot](./exc_00_topology_preparation.png)
