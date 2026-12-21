@@ -6,7 +6,7 @@
 
 ### O projekcie (Semestr Bieżący)
 
-Niniejszy katalog dokumentuje zaawansowane scenariusze laboratoriów realizowane w ramach przedmiotu **Implementacje zaawansowanych rozwiązań teleinformatycznych**. Projekty skupiają się na budowie kompleksowych, odpornych na awarie sieci korporacyjnych (Enterprise) połączonych z segmentami rozległymi WAN, technologiami przełączania warstwy 2/3, zaawansowanym routingu oraz mechanizmach brzegowych i translacji adresów (NAT).
+Niniejszy katalog dokumentuje zaawansowane scenariusze laboratoriów realizowane w ramach przedmiotu **Implementacje zaawansowanych rozwiązań teleinformatycznych**. Projekty skupiają się na budowie kompleksowych, odpornych na awarie sieci korporacyjnych (Enterprise) połączonych z segmentami rozległymi WAN, technologiami przełączania warstwy 2/3, zaawansowanym routingu, tunelowaniu VPN oraz mechanizmach brzegowych i translacji adresów (NAT).
 
 ### Architektura i Konwencja Adresacji (Baza Projektowa)
 
@@ -23,6 +23,7 @@ Wszystkie tegoroczne laboratoria bazują na spójnej, w pełni unikalnej topolog
 * **\[Lab 01\] Routing Statyczny i Redundancja Ścieżek (`exc_01_static_routing_redundancy`)** Konfiguracja statycznego routingu End-to-End z wykorzystaniem pływających tras statycznych (`AD 201`) dla zapewnienia automatycznego przełączania na ścieżkę zapasową w razie awarii operatora, zabezpieczenie przed pętlami routingu przy pomocy interfejsu `Null0` oraz zestawienie symetrycznego ruchu powrotnego w sieci ISP.
 * **\[Lab 02\] Wdrażanie Routingu Dynamicznego EIGRP (`exc_02_eigrp_routing`)** Wdrożenie dynamicznego routingu EIGRP (AS 1) z ręcznym zestawianiem sąsiedztwa w sieci Frame Relay (NBMA), konfiguracją interfejsów pasywnych, optymalizacją metryki poprzez modyfikację parametru `delay` w celu wymuszenia deterministycznej ścieżki głównej oraz ręczną sumaryzacją tras korporacyjnych na routerach `EdgeRT1/2`.
 * **\[Lab 03\] Integracja Technik Routingu w Sieci Internet (`exc_03_routing_integration`)** Podział topologii na niezależne domeny routingu (OSPF Area 0 w Enterprise, routing statyczny z ochroną `Null0` na styku z ISP, EIGRP 1 w WAN, EIGRP 11 w PUBLIC) połączone za pomocą redystrybucji tras. Strojenie kosztów OSPF i metryk EIGRP, optymalizacja timerów Hello w Frame Relay oraz pełne testy przełączania awaryjnego.
+* **\[Lab 04\] Implementacja Sieci VPN Opartej o Tunele GRE (`exc_04_gre_vpn`)** Wdrożenie redundantnych tuneli GRE (`172.30.10.0/27`) łączących sieć Enterprise z oddziałem zdalnym `Remote` (w domenie OSPF 1, z obejściem ograniczeń NAT i inżynierią kosztów dla ścieżki głównej `EdgeRT1`) oraz segment `ServPub` z siecią `Cloud` (w domenie EIGRP 11, z ochroną przed pętlą rekurencyjną i selektywną redystrybucją tras statycznych).
 
 ---
 
@@ -30,7 +31,7 @@ Wszystkie tegoroczne laboratoria bazują na spójnej, w pełni unikalnej topolog
 
 ### About the Project (Current Semester)
 
-This directory documents advanced laboratory scenarios implemented as part of the **Advanced ICT Solutions Implementation** course. The projects focus on building comprehensive, fault-tolerant Enterprise networks integrated with WAN wide-area segments, Layer 2/3 switching technologies, advanced routing, edge mechanisms, and Network Address Translation (NAT).
+This directory documents advanced laboratory scenarios implemented as part of the **Advanced ICT Solutions Implementation** course. The projects focus on building comprehensive, fault-tolerant Enterprise networks integrated with WAN wide-area segments, Layer 2/3 switching technologies, advanced routing, VPN tunneling, edge mechanisms, and Network Address Translation (NAT).
 
 ### Architecture & Addressing Convention (Base Topology)
 
@@ -47,3 +48,4 @@ All projects in this semester are built upon a consistent, fully custom base top
 * **\[Lab 01\] Static Routing & Path Redundancy (`exc_01_static_routing_redundancy`)** Configuring End-to-End static routing utilizing floating static routes (`AD 201`) for automatic backup path failover during ISP outages, implementing `Null0` blackhole routes for loop prevention, and establishing symmetric return routing across the provider backbone.
 * **\[Lab 02\] Dynamic Routing with EIGRP (`exc_02_eigrp_routing`)** Deploying EIGRP (AS 1) dynamic routing with manual neighbor adjacencies over Frame Relay (NBMA), passive interfaces, path metric engineering via `delay` tuning to enforce deterministic primary-path forwarding, and manual Enterprise route summarization on `EdgeRT1/2`.
 * **\[Lab 03\] Integration of Routing Techniques (`exc_03_routing_integration`)** Segmenting the topology into independent routing domains (OSPF Area 0 in Enterprise, static routing with `Null0` loop prevention at the ISP edge, EIGRP 1 in WAN, EIGRP 11 in PUBLIC) integrated via route redistribution. Tuning OSPF costs, EIGRP redistribution metrics, and Frame Relay Hello timers with full failover validation.
+* **\[Lab 04\] GRE-VPN Tunnel Implementation (`exc_04_gre_vpn`)** Deploying redundant GRE tunnels (`172.30.10.0/27`) interconnecting Enterprise with the NAT-ed `Remote` branch (integrated into OSPF 1 with cost engineering enforcing `EdgeRT1` as primary) and `ServPub` with `Cloud` (integrated into EIGRP 11 with recursive routing loop prevention and selective static route redistribution).
